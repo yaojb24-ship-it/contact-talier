@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Talier Ivoirien</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --or:#C85A00;--or2:#E06A10;--noir:#1a1a1a;
+  --gris:#f7f7f5;--blanc:#fff;--bord:#e0ddd8;
+  --vert:#2d7a4f;--texte:#444;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Lato',sans-serif;background:var(--gris);color:var(--texte);padding:24px 14px;}
+
+/* ══ CARTE PRINCIPALE ══ */
+.card{
+  background:var(--blanc);border-radius:16px;
+  box-shadow:0 8px 32px rgba(0,0,0,.10);
+  overflow:hidden;max-width:640px;margin:0 auto;
+}
+
+/* ══ HEADER ══ */
+.card-header{
+  background:linear-gradient(135deg,#8B2500 0%,var(--or) 60%,#E06A10 100%);
+  padding:28px 32px 22px;color:var(--blanc);
+}
+.card-header .logo{font-size:2rem;margin-bottom:6px;}
+.card-header h2{
+  font-family:'Playfair Display',serif;
+  font-size:1.6rem;margin-bottom:4px;
+}
+.card-header p{font-size:0.85rem;opacity:.88;}
+
+/* ══ INFOS CONTACT ══ */
+.infos{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:0;border-bottom:1px solid var(--bord);
+}
+.info-bloc{
+  padding:16px 20px;display:flex;gap:12px;
+  align-items:flex-start;border-right:1px solid var(--bord);
+}
+.info-bloc:last-child,.info-bloc:nth-child(2n){border-right:none;}
+.info-bloc:nth-child(n+3){border-top:1px solid var(--bord);}
+.info-ic{
+  width:38px;height:38px;background:#fff3ea;
+  border-radius:9px;display:flex;align-items:center;
+  justify-content:center;font-size:1.1rem;flex-shrink:0;
+}
+.info-content h3{font-size:0.8rem;font-weight:700;color:var(--noir);margin-bottom:3px;}
+.info-content a,.info-content p{
+  font-size:0.79rem;color:var(--texte);
+  text-decoration:none;line-height:1.6;display:block;
+}
+.info-content a:hover{color:var(--or);}
+.info-badge{
+  display:inline-block;background:#e8f5ee;
+  color:var(--vert);font-size:0.7rem;font-weight:700;
+  padding:2px 8px;border-radius:10px;margin-top:3px;
+}
+
+/* ══ CANAUX RAPIDES ══ */
+.rapides{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:10px;padding:20px;border-bottom:1px solid var(--bord);
+}
+.rapide{
+  display:flex;align-items:center;gap:10px;
+  padding:12px 14px;border-radius:10px;
+  border:1.5px solid var(--bord);text-decoration:none;
+  transition:all .22s;color:var(--noir);
+}
+.rapide:hover{border-color:var(--or);background:#fff8f2;color:var(--or);transform:translateY(-2px);}
+.rapide .ric{font-size:1.3rem;}
+.rapide .rtxt{font-size:0.83rem;font-weight:700;}
+.rapide .rsub{font-size:0.72rem;color:#999;font-weight:400;}
+
+/* ══ FORMULAIRE ══ */
+.form-body{padding:24px 28px;}
+
+.field{margin-bottom:17px;}
+.field label{
+  display:block;font-size:0.82rem;
+  font-weight:700;color:var(--noir);margin-bottom:5px;
+}
+.field label span{color:var(--or);}
+.field input,.field select,.field textarea{
+  width:100%;padding:10px 13px;
+  border:1.5px solid var(--bord);border-radius:8px;
+  font-size:0.9rem;font-family:'Lato',sans-serif;
+  color:var(--texte);background:var(--blanc);
+  outline:none;transition:border-color .2s,box-shadow .2s;
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+  border-color:var(--or);box-shadow:0 0 0 3px rgba(200,90,0,.1);
+}
+.field textarea{resize:vertical;min-height:110px;}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:13px;}
+
+/* ══ SUJETS ══ */
+.sujets{display:flex;flex-wrap:wrap;gap:7px;margin-top:4px;}
+.pill{
+  padding:7px 14px;border-radius:20px;
+  border:1.5px solid var(--bord);font-size:0.79rem;
+  cursor:pointer;transition:all .2s;
+  font-family:'Lato',sans-serif;background:var(--blanc);
+}
+.pill:hover{border-color:var(--or);color:var(--or);}
+.pill.on{background:var(--or);color:var(--blanc);border-color:var(--or);font-weight:700;}
+
+/* ══ ÉTOILES ══ */
+.etoiles{display:flex;gap:5px;font-size:1.7rem;cursor:pointer;}
+.etoiles span{transition:transform .15s;}
+.etoiles span:hover{transform:scale(1.2);}
+.etoiles span.on{color:var(--or);}
+.etoiles span.off{color:#ddd;}
+
+/* ══ BOUTON ══ */
+.btn-send{
+  width:100%;padding:14px;
+  background:var(--or);color:var(--blanc);
+  border:none;border-radius:9px;
+  font-size:0.95rem;font-weight:700;
+  font-family:'Lato',sans-serif;cursor:pointer;
+  transition:all .22s;letter-spacing:.4px;
+}
+.btn-send:hover{background:var(--or2);transform:translateY(-2px);box-shadow:0 6px 20px rgba(200,90,0,.28);}
+
+/* ══ SUCCÈS ══ */
+.succes{
+  display:none;text-align:center;
+  padding:40px 20px;
+}
+.succes .sic{font-size:2.8rem;margin-bottom:10px;}
+.succes h3{
+  font-family:'Playfair Display',serif;
+  font-size:1.35rem;color:var(--vert);margin-bottom:8px;
+}
+.succes p{color:#666;font-size:0.88rem;line-height:1.75;}
+.wa-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  margin-top:18px;background:#25D366;color:#fff;
+  padding:12px 26px;border-radius:8px;
+  font-weight:700;text-decoration:none;font-size:0.92rem;
+}
+
+/* ══ MAP ══ */
+.map-box{
+  margin:0 20px 20px;
+  border-radius:10px;overflow:hidden;
+  border:1px solid var(--bord);
+}
+.map-link{
+  display:flex;align-items:center;justify-content:center;
+  gap:8px;padding:13px;
+  background:#f0f4f0;color:var(--vert);
+  font-size:0.82rem;font-weight:700;
+  text-decoration:none;transition:background .2s;
+}
+.map-link:hover{background:#e0ecdf;}
+
+/* ══ FOOTER ══ */
+.footer{
+  text-align:center;padding:14px;
+  font-size:0.73rem;color:#bbb;
+  border-top:1px solid var(--bord);
+  background:var(--gris);
+}
+.footer strong{color:var(--or);}
+
+@media(max-width:500px){
+  .infos,.rapides,.field-row{grid-template-columns:1fr;}
+  .info-bloc{border-right:none !important;}
+  .form-body{padding:18px 16px;}
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+
+  <!-- ══ HEADER ══ -->
+  <div class="card-header">
+    <div class="logo">🍲</div>
+    <h2>Contactez-nous</h2>
+    <p>Talier Ivoirien · Cuisine authentique de Côte d'Ivoire</p>
+  </div>
+
+  <!-- ══ BLOC INFOS CONTACT ══ -->
+  <div class="infos">
+
+    <div class="info-bloc">
+      <div class="info-ic">📍</div>
+      <div class="info-content">
+        <h3>Adresse</h3>
+        <p>123 Avenue des Saveurs</p>
+        <p>Cocody, Abidjan — Côte d'Ivoire</p>
+        <p style="font-size:0.75rem;color:#aaa;">En face de la Mairie de Cocody</p>
+      </div>
+    </div>
+
+    <div class="info-bloc">
+      <div class="info-ic">📞</div>
+      <div class="info-content">
+        <h3>Téléphone</h3>
+        <a href="tel:+2250554616104">+225 05 54 61 61 04</a>
+        <a href="tel:+2250707087013">+225 07 07 08 70 13</a>
+        <span class="info-badge">Disponible 7j/7</span>
+      </div>
+    </div>
+
+    <div class="info-bloc">
+      <div class="info-ic">📱</div>
+      <div class="info-content">
+        <h3>WhatsApp</h3>
+        <a href="https://wa.me/2250554616104" target="_blank">+225 05 54 61 61 04</a>
+        <p style="font-size:0.73rem;color:#aaa;">Réponse en moins de 15 min</p>
+      </div>
+    </div>
+
+    <div class="info-bloc">
+      <div class="info-ic">📧</div>
+      <div class="info-content">
+        <h3>E-mail</h3>
+        <a href="mailto:jbyao12@gmail.com">jbyao12@gmail.com</a>
+        <p style="font-size:0.73rem;color:#aaa;">Réponse sous 2 heures</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ══ CANAUX RAPIDES ══ -->
+  <div class="rapides">
+    <a class="rapide" href="https://wa.me/2250554616104" target="_blank">
+      <span class="ric">💬</span>
+      <div><div class="rtxt">WhatsApp</div><div class="rsub">Réponse immédiate</div></div>
+    </a>
+    <a class="rapide" href="tel:+2250554616104">
+      <span class="ric">📞</span>
+      <div><div class="rtxt">05 54 61 61 04</div><div class="rsub">Appeler maintenant</div></div>
+    </a>
+    <a class="rapide" href="tel:+2250707087013">
+      <span class="ric">📞</span>
+      <div><div class="rtxt">07 07 08 70 13</div><div class="rsub">2ème ligne</div></div>
+    </a>
+    <a class="rapide" href="mailto:jbyao12@gmail.com">
+      <span class="ric">📧</span>
+      <div><div class="rtxt">E-mail</div><div class="rsub">jbyao12@gmail.com</div></div>
+    </a>
+  </div>
+
+  <!-- ══ FORMULAIRE ══ -->
+  <div class="form-body">
+
+    <div id="form-zone">
+
+      <div class="field-row">
+        <div class="field">
+          <label>Prénom <span>*</span></label>
+          <input type="text" id="cf-prenom" placeholder="Ex : Christian">
+        </div>
+        <div class="field">
+          <label>Nom <span>*</span></label>
+          <input type="text" id="cf-nom" placeholder="Ex : Kouamé">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Adresse e-mail <span>*</span></label>
+        <input type="email" id="cf-email" placeholder="Ex : christiankouame@gmail.com">
+      </div>
+
+      <div class="field">
+        <label>Téléphone / WhatsApp</label>
+        <input type="tel" id="cf-tel" placeholder="Ex : +225 07 58 23 14 96">
+      </div>
+
+      <div class="field">
+        <label>Sujet de votre message <span>*</span></label>
+        <div class="sujets" id="sujets">
+          <button class="pill" onclick="selSujet(this)">🍽️ Réservation</button>
+          <button class="pill" onclick="selSujet(this)">🚴 Livraison</button>
+          <button class="pill" onclick="selSujet(this)">🤝 Partenariat</button>
+          <button class="pill" onclick="selSujet(this)">⭐ Avis & Retour</button>
+          <button class="pill" onclick="selSujet(this)">🎂 Événement privé</button>
+          <button class="pill" onclick="selSujet(this)">❓ Autre demande</button>
+        </div>
+      </div>
+
+      <div class="field" id="date-field" style="display:none;">
+        <label>Date et heure souhaitées</label>
+        <input type="datetime-local" id="cf-date">
+      </div>
+
+      <div class="field">
+        <label>Votre message <span>*</span></label>
+        <textarea id="cf-message" placeholder="Décrivez votre demande avec le maximum de détails...&#10;&#10;Ex : Je souhaite réserver une table pour 4 personnes samedi soir pour un anniversaire."></textarea>
+      </div>
+
+      <div class="field">
+        <label>Notez votre expérience (facultatif)</label>
+        <div class="etoiles" id="etoiles">
+          <span class="off" onclick="setNote(1)">★</span>
+          <span class="off" onclick="setNote(2)">★</span>
+          <span class="off" onclick="setNote(3)">★</span>
+          <span class="off" onclick="setNote(4)">★</span>
+          <span class="off" onclick="setNote(5)">★</span>
+        </div>
+      </div>
+
+      <button class="btn-send" onclick="envoyer()">
+        📨 Envoyer mon message
+      </button>
+
+    </div>
+
+    <!-- ══ SUCCÈS ══ -->
+    <div class="succes" id="succes">
+      <div class="sic">✅</div>
+      <h3>Message envoyé !</h3>
+      <p>
+        Merci de nous avoir contactés.<br>
+        Notre équipe vous répondra dans les plus brefs délais.<br><br>
+        <strong>📱 Pour une réponse immédiate,<br>contactez-nous directement sur WhatsApp.</strong>
+      </p>
+      <a href="https://wa.me/2250554616104" target="_blank" class="wa-btn">
+        💬 Ouvrir WhatsApp
+      </a>
+    </div>
+
+  </div>
+
+  <!-- ══ ITINÉRAIRE ══ -->
+  <div class="map-box">
+    <a class="map-link"
+       href="https://maps.google.com?q=Mairie+de+Cocody+Abidjan+Cote+Ivoire"
+       target="_blank">
+      📍 &nbsp; 123 Avenue des Saveurs, Cocody — En face de la Mairie de Cocody &nbsp; → Voir sur Google Maps
+    </a>
+  </div>
+
+  <!-- ══ FOOTER ══ -->
+  <div class="footer">
+    🔒 Données sécurisées &nbsp;·&nbsp;
+    <strong>Talier Ivoirien</strong> &nbsp;·&nbsp;
+    Cuisine authentique de Côte d'Ivoire
+  </div>
+
+</div>
+
+<script>
+let note = 0;
+let sujet = '';
+
+function selSujet(el) {
+  document.querySelectorAll('.pill').forEach(p => p.classList.remove('on'));
+  el.classList.add('on');
+  sujet = el.textContent.trim();
+  document.getElementById('date-field').style.display =
+    sujet.includes('Réservation') || sujet.includes('Événement') ? 'block' : 'none';
+}
+
+function setNote(n) {
+  note = n;
+  document.querySelectorAll('#etoiles span').forEach((s, i) => {
+    s.classList.toggle('on', i < n);
+    s.classList.toggle('off', i >= n);
+  });
+}
+
+function envoyer() {
+  const prenom  = document.getElementById('cf-prenom').value.trim();
+  const nom     = document.getElementById('cf-nom').value.trim();
+  const email   = document.getElementById('cf-email').value.trim();
+  const tel     = document.getElementById('cf-tel').value.trim();
+  const message = document.getElementById('cf-message').value.trim();
+
+  if (!prenom) { alert('⚠️ Veuillez entrer votre prénom.\nEx : Christian'); return; }
+  if (!nom)    { alert('⚠️ Veuillez entrer votre nom.\nEx : Kouamé'); return; }
+  if (!email)  { alert('⚠️ Veuillez entrer votre adresse e-mail.\nEx : christiankouame@gmail.com'); return; }
+  if (!sujet)  { alert('⚠️ Veuillez choisir un sujet en cliquant sur l\'une des options.'); return; }
+  if (!message){ alert('⚠️ Veuillez écrire votre message.'); return; }
+
+  // Message WhatsApp vers le restaurant
+  const msgWA = [
+    `📩 *Nouveau message — Talier Ivoirien*`,
+    `━━━━━━━━━━━━━━━━`,
+    `👤 *Nom :* ${prenom} ${nom}`,
+    `📧 *E-mail :* ${email}`,
+    tel ? `📱 *Tél :* ${tel}` : '',
+    `🏷️ *Sujet :* ${sujet}`,
+    note ? `⭐ *Note :* ${'★'.repeat(note)}${'☆'.repeat(5-note)}` : '',
+    `━━━━━━━━━━━━━━━━`,
+    `💬 *Message :*`,
+    message
+  ].filter(l => l !== '').join('\n');
+
+  // Affichage succès
+  document.getElementById('form-zone').style.display = 'none';
+  document.getElementById('succes').style.display = 'block';
+
+  // Ouverture WhatsApp avec le message
+  setTimeout(() => {
+    window.open(
+      `https://wa.me/2250554616104?text=${encodeURIComponent(msgWA)}`,
+      '_blank'
+    );
+  }, 800);
+}
+</script>
+</body>
+</html>
